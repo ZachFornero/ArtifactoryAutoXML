@@ -1,0 +1,33 @@
+@echo off
+setlocal DisableDelayedExpansion
+
+:get_input
+set /p SERVER=Enter server URL [https://nvusmeqlvdrepo.ra-int.com]: 
+if "%SERVER%"=="" set SERVER=https://nvusmeqlvdrepo.ra-int.com
+
+set /p USERNAME=Enter username: 
+
+set "PASSWORD="
+for /f "delims=" %%p in ('powershell -NoProfile -Command "$p = Read-Host \"Enter password\" -AsSecureString; [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($p))"') do set "PASSWORD=%%p"
+
+set "BRANCHES_JSON=%~dp0branches.json"
+
+echo.
+echo ========== REVIEW PARAMETERS ==========
+echo Server URL:        %SERVER%
+echo Username:          %USERNAME%
+echo Password:          (hidden)
+echo Branches JSON:     %BRANCHES_JSON%
+echo =======================================
+echo.
+set /p CONFIRM=Proceed with Batch Branch run? (Y/N): 
+if /i "%CONFIRM%"=="Y" goto run_script
+if /i "%CONFIRM%"=="yes" goto run_script
+echo.
+echo Re-entering parameters...
+echo.
+goto get_input
+
+:run_script
+echo.
+python "%~dp0Artifactory_Auto_Branch.py" -s "%SERVER%" -n "%USERNAME%" -p "%PASSWORD%" --branches_json "%BRANCHES_JSON%"

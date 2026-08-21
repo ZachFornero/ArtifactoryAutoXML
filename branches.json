@@ -1,0 +1,19 @@
+[
+  {"filtered_orgs":["net.sourceforge"]},
+
+    {
+    "repo_path": "path/where/branch/is/put",
+    "source_org": "name.of.the.org.to.be.copiedOne",
+    "destination_org": "name.of.new.org",
+    "module": "ModuleToCopy",
+    "revision": "VersionNumber"
+    },
+
+    {
+    "repo_path": "path/where/branch/is/put",
+    "source_org": "name.of.the.org.to.be.copiedTwo",
+    "destination_org": "name.of.new.org",
+    "module": "ModuleToCopy",
+    "revision": "VersionNumber"
+    }
+]
