@@ -1,7 +1,3 @@
-# CICDTools
-
-DevOps-related tools for maintaining repositories, source control, continuous integration, and continuous deployment, such as code freezes, branch maintenance, and release automation.
-
 # ArtifactoryAutoBranch Overview
 ArtifactoryAutoBranch allows you to create a single branch or multiple branches through the JSON file called branches.json.
 This README contains the following:
